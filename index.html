@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda tu Sesión 1 a 1 · Diseña tu Año 2027 | RealMente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 20% 0%, #2e0981 0%, #170730 52%, #0e041d 100%);
+      --card: rgba(29, 11, 56, 0.90);
+      --border: rgba(166, 105, 218, 0.32);
+      --text: #f8efff;
+      --muted: #cbb7e8;
+      --turq: #2ad2c5;
+      --gold: #c5a059;
+      --violet: #4c078c;
+      --err: #ff8a9b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px 42px;
+      line-height: 1.55;
+    }
+    .shell {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .brand img {
+      width: 48px;
+      height: auto;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 14px rgba(42, 210, 197, 0.28));
+    }
+    .eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Jost', sans-serif;
+      font-size: 25px;
+      line-height: 1.22;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 8px;
+    }
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(42, 210, 197, 0.10);
+      border: 1px solid rgba(42, 210, 197, 0.34);
+      color: var(--turq);
+      font-family: 'Jost', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .tz-bar {
+      background: rgba(14, 4, 29, 0.62);
+      border: 1px solid rgba(166, 105, 218, 0.25);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tz-bar span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tz-bar select {
+      background: rgba(29, 11, 56, 0.95);
+      color: #fff;
+      border: 1px solid rgba(42, 210, 197, 0.42);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      max-width: 100%;
+      outline: none;
+    }
+    .section-lbl {
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .day-card {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(166, 105, 218, 0.26);
+      background: rgba(14, 4, 29, 0.55);
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .day-card:hover {
+      border-color: var(--turq);
+      background: rgba(42, 210, 197, 0.08);
+    }
+    .day-card.active {
+      border-color: var(--turq);
+      background: rgba(42, 210, 197, 0.18);
+      box-shadow: 0 0 0 1px var(--turq);
+    }
+    .day-card .wd {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .day-card .num {
+      font-family: 'Jost', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin: 2px 0;
+    }
+    .day-card .cnt {
+      font-size: 11px;
+      color: var(--turq);
+      font-weight: 600;
+    }
+    .times-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 9px;
+    }
+    .time-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(42, 210, 197, 0.36);
+      background: rgba(14, 4, 29, 0.7);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .time-btn:hover {
+      background: linear-gradient(135deg, #2ad2c5 0%, #1eb5aa 100%);
+      color: #0e041d;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+    .selected-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(76, 7, 140, 0.55), rgba(42, 210, 197, 0.14));
+      border: 1px solid rgba(42, 210, 197, 0.42);
+      margin-bottom: 18px;
+    }
+    .selected-banner .when {
+      font-family: 'Jost', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .selected-banner .sub {
+      font-size: 12.5px;
+      color: var(--turq);
+    }
+    .btn-link {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(166, 105, 218, 0.35);
+      background: rgba(14, 4, 29, 0.72);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--turq);
+      box-shadow: 0 0 0 3px rgba(42, 210, 197, 0.16);
+    }
+    .btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2ad2c5 0%, #1eb5aa 100%);
+      color: #0e041d;
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(42, 210, 197, 0.3); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      background: rgba(197, 160, 89, 0.12);
+      color: var(--text);
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      margin-top: 10px;
+      font-size: 14.5px;
+      padding: 13px 18px;
+    }
+    .btn-wa {
+      background: #25d366;
+      color: #072210;
+      margin-top: 10px;
+    }
+    .msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .msg.error {
+      display: block;
+      background: rgba(255, 92, 120, 0.14);
+      border: 1px solid rgba(255, 138, 155, 0.45);
+      color: #ffd5dc;
+    }
+    .hidden { display: none !important; }
+    .success-box { text-align: center; }
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(42, 210, 197, 0.16);
+      border: 2px solid var(--turq);
+      font-size: 28px;
+      margin-bottom: 14px;
+      color: var(--turq);
+    }
+    .details-card {
+      text-align: left;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(14, 4, 29, 0.65);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      font-size: 14px;
+    }
+    .details-card p + p { margin-top: 8px; }
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: rgba(203, 183, 232, 0.68);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <img src="/logo-loto.png" alt="RealMente" />
+      <div class="eyebrow">RealMente · Marbelis Montero</div>
+      <h1 id="page-title">Sesión de Diagnóstico 1 a 1</h1>
+      <p class="subtitle">Miramos tu meta para el 2027, detectamos tu freno principal y vemos cómo trabajarlo juntas.</p>
+      <div class="pill-row">
+        <span class="meta-pill" id="pill-duration">⏱️ 30 min privados</span>
+        <span class="meta-pill" id="pill-platform">💻 Por Zoom / Videollamada</span>
+      </div>
+    </header>
+
+    <!-- PASO 1: CALENDARIO DIRECTO -->
+    <section id="step-calendar">
+      <div class="tz-bar">
+        <span>🌎 Tu zona horaria:</span>
+        <select id="tz-select"></select>
+      </div>
+
+      <div id="cal-loading" class="empty-state">Cargando horarios disponibles...</div>
+      <div id="cal-empty" class="empty-state hidden">
+        Por el momento no quedan turnos libres en los próximos días. Escríbele a Marbelis directo por WhatsApp para coordinar un espacio especial.
+        <a id="empty-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+
+      <div id="cal-content" class="hidden">
+        <div class="section-lbl">1. Elige un día disponible</div>
+        <div id="days-grid" class="days-grid"></div>
+
+        <div class="section-lbl">2. Elige tu horario (en tu hora local)</div>
+        <div id="times-grid" class="times-grid"></div>
+      </div>
+
+      <div id="cal-err" class="msg"></div>
+    </section>
+
+    <!-- PASO 2: DATOS Y OBJETIVO 2027 -->
+    <section id="step-form" class="hidden">
+      <div class="selected-banner">
+        <div>
+          <div class="when" id="chosen-when"></div>
+          <div class="sub" id="chosen-tz-note"></div>
+        </div>
+        <button id="btn-change-time" class="btn-link" type="button">Cambiar horario</button>
+      </div>
+
+      <form id="booking-form" novalidate>
+        <label for="f-name">Nombre y apellido</label>
+        <input id="f-name" type="text" placeholder="Ej.: Valeria Gómez" required />
+
+        <label for="f-email">Correo electrónico</label>
+        <input id="f-email" type="email" placeholder="tu@correo.com" required />
+
+        <label for="f-wa">WhatsApp (con código de país)</label>
+        <input id="f-wa" type="tel" placeholder="Ej.: +52 55 1234 5678" required />
+
+        <label for="f-goal">¿Cuál es tu objetivo principal para este 2027 que quieres trabajar conmigo?</label>
+        <textarea id="f-goal" placeholder="Cuéntame brevemente qué quieres lograr o destrabar este 2027..." required></textarea>
+
+        <div id="form-err" class="msg"></div>
+
+        <button id="btn-submit" class="btn" type="submit">Confirmar mi sesión →</button>
+      </form>
+    </section>
+
+    <!-- PASO 3: CONFIRMACIÓN -->
+    <section id="step-success" class="hidden success-box">
+      <div class="success-badge">✓</div>
+      <h2 style="font-family:'Jost',sans-serif;font-size:24px;color:#fff;">¡Sesión confirmada, <span id="ok-name"></span>!</h2>
+      <p class="subtitle">Tu lugar ya quedó reservado en la agenda de Marbelis.</p>
+
+      <div class="details-card">
+        <p><strong>📅 Día y hora (tu país):</strong> <span id="ok-local"></span></p>
+        <p><strong>🇦🇷 Hora Argentina:</strong> <span id="ok-arg"></span></p>
+        <p><strong>📧 Correo registrado:</strong> <span id="ok-email"></span></p>
+        <p><strong>🎯 Tu objetivo 2027:</strong> <span id="ok-goal"></span></p>
+        <p id="ok-meeting-row"></p>
+      </div>
+
+      <button id="btn-ics" class="btn" type="button">📅 Agregar a mi calendario</button>
+      <a id="btn-wa-ok" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Confirmar con Marbelis por WhatsApp</a>
+      <a id="btn-meet-ok" class="btn btn-outline hidden" href="#" target="_blank" rel="noopener">🔗 Ir al enlace de la sesión</a>
+    </section>
+
+    <p class="footer-note">Conecta desde un lugar tranquilo y con cámara encendida 💜</p>
+  </main>
+
+  <script>
+    const COMMON_TZS = [
+      { tz: "America/Argentina/Buenos_Aires", label: "Argentina (Buenos Aires)" },
+      { tz: "America/Mexico_City", label: "México (CDMX)" },
+      { tz: "America/Bogota", label: "Colombia (Bogotá)" },
+      { tz: "America/Lima", label: "Perú (Lima)" },
+      { tz: "America/Santiago", label: "Chile (Santiago)" },
+      { tz: "America/Caracas", label: "Venezuela (Caracas)" },
+      { tz: "America/New_York", label: "EE. UU. Este (Miami / NY)" },
+      { tz: "America/Los_Angeles", label: "EE. UU. Pacífico (LA)" },
+      { tz: "Europe/Madrid", label: "España (Madrid)" },
+      { tz: "America/Montevideo", label: "Uruguay (Montevideo)" },
+      { tz: "America/Panama", label: "Panamá / Ecuador" },
+      { tz: "America/Santo_Domingo", label: "República Dominicana" },
+      { tz: "America/Costa_Rica", label: "Costa Rica" }
+    ];
+
+    const state = {
+      settings: { whatsappMarbelis: "5491134035203", durationMinutes: 30, meetingPlatform: "Zoom" },
+      rawSlots: [],
+      daysMap: new Map(),
+      dayKeys: [],
+      selectedDayKey: null,
+      selectedSlot: null,
+      userTz: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Argentina/Buenos_Aires",
+      confirmedBooking: null
+    };
+
+    function populateTimezones() {
+      const sel = document.getElementById("tz-select");
+      sel.innerHTML = "";
+      const list = [...COMMON_TZS];
+      if (!list.some((x) => x.tz === state.userTz)) {
+        list.unshift({ tz: state.userTz, label: `Tu zona (${state.userTz.replace(/_/g, " ")})` });
+      }
+      for (const item of list) {
+        const opt = document.createElement("option");
+        opt.value = item.tz;
+        opt.textContent = item.label;
+        if (item.tz === state.userTz) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    function formatDateKey(iso, tz) {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: tz,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date(iso));
+    }
+
+    function formatTimeLabel(iso, tz) {
+      return new Intl.DateTimeFormat("es-ES", {
+        timeZone: tz,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date(iso));
+    }
+
+    function formatWeekdayShort(iso, tz) {
+      return new Intl.DateTimeFormat("es-ES", { timeZone: tz, weekday: "short" })
+        .format(new Date(iso))
+        .replace(".", "");
+    }
+
+    function formatDayNumMonth(iso, tz) {
+      return new Intl.DateTimeFormat("es-ES", { timeZone: tz, day: "numeric", month: "short" })
+        .format(new Date(iso))
+        .replace(".", "");
+    }
+
+    function formatFullDateTime(iso, tz) {
+      return new Intl.DateTimeFormat("es-ES", {
+        timeZone: tz,
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date(iso));
+    }
+
+    function rebuildCalendarView() {
+      const map = new Map();
+      for (const s of state.rawSlots) {
+        const key = formatDateKey(s.iso, state.userTz);
+        const label = formatTimeLabel(s.iso, state.userTz);
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            wd: formatWeekdayShort(s.iso, state.userTz),
+            dayMonth: formatDayNumMonth(s.iso, state.userTz),
+            slots: []
+          });
+        }
+        map.get(key).slots.push({ ...s, localDateKey: key, localTimeLabel: label });
+      }
+      state.daysMap = map;
+      state.dayKeys = Array.from(map.keys()).sort();
+
+      if (state.dayKeys.length === 0) {
+        document.getElementById("cal-content").classList.add("hidden");
+        document.getElementById("cal-empty").classList.remove("hidden");
+        const waPhone = state.settings.whatsappMarbelis || "5491134035203";
+        document.getElementById("empty-wa").href =
+          `https://wa.me/${waPhone}?text=${encodeURIComponent("Hola Marbelis! Entré a tu agenda pero no encontré horarios libres en estos días. ¿Tendrías algún espacio para mi Sesión de Diagnóstico?")}`;
+        return;
+      }
+
+      document.getElementById("cal-empty").classList.add("hidden");
+      document.getElementById("cal-content").classList.remove("hidden");
+
+      if (!state.selectedDayKey || !map.has(state.selectedDayKey)) {
+        state.selectedDayKey = state.dayKeys[0];
+      }
+
+      renderDays();
+      renderTimes();
+    }
+
+    function renderDays() {
+      const wrap = document.getElementById("days-grid");
+      wrap.innerHTML = "";
+      for (const key of state.dayKeys) {
+        const d = state.daysMap.get(key);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-card" + (key === state.selectedDayKey ? " active" : "");
+        btn.innerHTML = `
+          <div class="wd">${d.wd}</div>
+          <div class="num">${d.dayMonth}</div>
+          <div class="cnt">${d.slots.length} ${d.slots.length === 1 ? "turno" : "turnos"}</div>
+        `;
+        btn.onclick = () => {
+          state.selectedDayKey = key;
+          renderDays();
+          renderTimes();
+        };
+        wrap.appendChild(btn);
+      }
+    }
+
+    function renderTimes() {
+      const wrap = document.getElementById("times-grid");
+      wrap.innerHTML = "";
+      const day = state.daysMap.get(state.selectedDayKey);
+      if (!day) return;
+      for (const slot of day.slots) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "time-btn";
+        btn.textContent = slot.localTimeLabel;
+        btn.onclick = () => selectSlot(slot);
+        wrap.appendChild(btn);
+      }
+    }
+
+    function selectSlot(slot) {
+      state.selectedSlot = slot;
+      document.getElementById("chosen-when").textContent = formatFullDateTime(slot.iso, state.userTz);
+      const tzLabel = document.getElementById("tz-select").selectedOptions[0]?.textContent || state.userTz;
+      document.getElementById("chosen-tz-note").textContent = `Zona horaria: ${tzLabel}`;
+      document.getElementById("step-calendar").classList.add("hidden");
+      document.getElementById("step-form").classList.remove("hidden");
+      document.getElementById("form-err").className = "msg";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function loadSlots() {
+      document.getElementById("cal-loading").classList.remove("hidden");
+      document.getElementById("cal-content").classList.add("hidden");
+      try {
+        const res = await fetch("/api/agenda?action=slots", { cache: "no-store" });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo cargar la agenda.");
+        state.settings = data.settings;
+        state.rawSlots = data.slots || [];
+        document.getElementById("page-title").textContent = data.settings.title || "Sesión de Diagnóstico 1 a 1";
+        document.getElementById("pill-duration").textContent = `⏱️ ${data.settings.durationMinutes || 30} min privados`;
+        document.getElementById("pill-platform").textContent = `💻 Por ${data.settings.meetingPlatform || "Zoom"}`;
+        document.getElementById("cal-loading").classList.add("hidden");
+        rebuildCalendarView();
+      } catch (err) {
+        document.getElementById("cal-loading").classList.add("hidden");
+        const errEl = document.getElementById("cal-err");
+        errEl.textContent = err.message;
+        errEl.className = "msg error";
+      }
+    }
+
+    function buildIcs(booking, meetingUrl, platform) {
+      const start = new Date(booking.iso);
+      const end = new Date(start.getTime() + (booking.durationMinutes || 30) * 60000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//RealMente//Agenda 2027//ES",
+        "BEGIN:VEVENT",
+        `UID:${booking.id}@realmente`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        "SUMMARY:Sesión de Diagnóstico 1 a 1 con Marbelis Montero (RealMente)",
+        `DESCRIPTION:Objetivo 2027: ${booking.goal.replace(/\n/g, " ")}${meetingUrl ? " | Enlace: " + meetingUrl : ""}`,
+        meetingUrl ? `LOCATION:${meetingUrl}` : `LOCATION:${platform || "Zoom"}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ];
+      return lines.join("\r\n");
+    }
+
+    document.getElementById("tz-select").addEventListener("change", (e) => {
+      state.userTz = e.target.value;
+      rebuildCalendarView();
+    });
+
+    document.getElementById("btn-change-time").addEventListener("click", () => {
+      document.getElementById("step-form").classList.add("hidden");
+      document.getElementById("step-calendar").classList.remove("hidden");
+      loadSlots();
+    });
+
+    document.getElementById("booking-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("form-err");
+      errEl.className = "msg";
+
+      const name = document.getElementById("f-name").value.trim();
+      const email = document.getElementById("f-email").value.trim();
+      const whatsapp = document.getElementById("f-wa").value.trim();
+      const goal = document.getElementById("f-goal").value.trim();
+
+      if (!name || !email || !whatsapp || !goal) {
+        errEl.textContent = "Por favor completa tu nombre, correo, WhatsApp y tu objetivo para el 2027.";
+        errEl.className = "msg error";
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = true;
+      btn.textContent = "Reservando tu espacio...";
+
+      try {
+        const res = await fetch("/api/agenda", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "book",
+            argDate: state.selectedSlot.argDate,
+            argTime: state.selectedSlot.argTime,
+            name,
+            email,
+            whatsapp,
+            goal,
+            timezone: state.userTz
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "No pudimos confirmar tu turno.");
+        }
+
+        const b = data.booking;
+        const m = data.meeting || {};
+        state.confirmedBooking = { booking: b, meeting: m };
+
+        const localStr = formatFullDateTime(b.iso, state.userTz);
+        const argStr = formatFullDateTime(b.iso, "America/Argentina/Buenos_Aires");
+
+        document.getElementById("ok-name").textContent = b.name.split(" ")[0];
+        document.getElementById("ok-local").textContent = localStr;
+        document.getElementById("ok-arg").textContent = argStr;
+        document.getElementById("ok-email").textContent = b.email;
+        document.getElementById("ok-goal").textContent = b.goal;
+
+        const meetRow = document.getElementById("ok-meeting-row");
+        const meetBtn = document.getElementById("btn-meet-ok");
+        if (m.url) {
+          meetRow.innerHTML = `<strong>💻 Sala (${m.platform || "Zoom"}):</strong> <a href="${m.url}" target="_blank" rel="noopener" style="color:var(--turq);word-break:break-all;">${m.url}</a>`;
+          meetBtn.href = m.url;
+          meetBtn.classList.remove("hidden");
+        } else {
+          meetRow.innerHTML = `<strong>💻 Sala (${m.platform || "Zoom"}):</strong> Marbelis te enviará el enlace privado por WhatsApp antes de la sesión.`;
+          meetBtn.classList.add("hidden");
+        }
+
+        const waMsg = `¡Hola Marbelis! ✨ Acabo de agendar mi *Sesión de Diagnóstico 1 a 1*.\n\n• *Nombre:* ${b.name}\n• *Día y hora:* ${localStr} (${argStr} hora Argentina)\n• *Correo:* ${b.email}\n• *Mi objetivo 2027:* ${b.goal}\n\n¡Nos vemos pronto! 💜`;
+        const waPhone = m.whatsappMarbelis || "5491134035203";
+        document.getElementById("btn-wa-ok").href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waMsg)}`;
+
+        document.getElementById("step-form").classList.add("hidden");
+        document.getElementById("step-success").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.className = "msg error";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirmar mi sesión →";
+      }
+    });
+
+    document.getElementById("btn-ics").addEventListener("click", () => {
+      if (!state.confirmedBooking) return;
+      const { booking, meeting } = state.confirmedBooking;
+      const ics = buildIcs(booking, meeting.url, meeting.platform);
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sesion-diagnostico-realmente-${booking.argDate}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    populateTimezones();
+    loadSlots();
+  </script>
+</body>
+</html>
